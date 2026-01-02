@@ -1,60 +1,170 @@
-# CodeIgniter 4 Framework
+# 📋 Task Tracker
 
-## What is CodeIgniter?
+Aplikasi manajemen tugas sederhana berbasis web dengan tampilan fleksibel (Kanban, List, Tabel). Dibangun menggunakan **CodeIgniter 4** dan **AdminLTE 3**.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?style=flat-square&logo=php&logoColor=white)
+![CodeIgniter](https://img.shields.io/badge/CodeIgniter-4.x-EF4223?style=flat-square&logo=codeigniter&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-5.7+-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-This repository holds the distributable version of the framework.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+---
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+## ✨ Fitur
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+| Fitur | Deskripsi |
+|-------|-----------|
+| 📌 Manajemen Tugas | Buat, edit, hapus, dan kelola tugas dengan mudah |
+| 🎯 Kanban Board | Tampilan board dengan drag & drop |
+| 📋 Multi View | Tampilan List dan Tabel |
+| 🏷️ Status Kustom | Tambah status sesuai kebutuhan |
+| 📁 Kategori | Kelompokkan tugas berdasarkan kategori |
+| ⚡ Prioritas | Rendah, Sedang, Tinggi |
+| 🔍 Filter | Filter berdasarkan status, prioritas, kategori |
+| 📊 Laporan | Statistik dan laporan tugas |
+| 📝 Log Aktivitas | Riwayat semua perubahan |
 
-## Important Change with index.php
+---
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+## 📦 Persyaratan Sistem
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+- PHP 8.1 atau lebih tinggi
+- MySQL 5.7 atau lebih tinggi
+- Composer
+- Web Server (Apache/Nginx) atau Laragon
 
-**Please** read the user guide for a better explanation of how CI4 works!
+---
 
-## Repository Management
+## 🚀 Instalasi
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+### 1. Download Project
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+**Opsi A - Download ZIP:**
+- Download ZIP dari repository
+- Extract ke folder web server (contoh: `C:\laragon\www\TaskTracker`)
 
-## Contributing
+**Opsi B - Git Clone:**
+```bash
+git clone https://github.com/kanebokering1/TaskTracker.git
+cd TaskTracker
+```
 
-We welcome contributions from the community.
+### 2. Install Dependencies
 
-Please read the [*Contributing to CodeIgniter*](https://github.com/codeigniter4/CodeIgniter4/blob/develop/CONTRIBUTING.md) section in the development repository.
+```bash
+composer install
+```
 
-## Server Requirements
+### 3. Konfigurasi Environment
 
-PHP version 8.1 or higher is required, with the following extensions installed:
+Salin file `env` menjadi `.env`:
 
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
+```bash
+# Linux/Mac
+cp env .env
 
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - If you are still using PHP 7.4 or 8.0, you should upgrade immediately.
-> - The end of life date for PHP 8.1 will be December 31, 2025.
+# Windows
+copy env .env
+```
 
-Additionally, make sure that the following extensions are enabled in your PHP:
+Edit file `.env` dan sesuaikan konfigurasi:
 
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```env
+CI_ENVIRONMENT = development
+
+app.baseURL = 'http://localhost:8080/'
+
+database.default.hostname = localhost
+database.default.database = task_tracker
+database.default.username = root
+database.default.password = 
+```
+
+### 4. Buat Database
+
+Buat database baru di MySQL:
+
+```sql
+CREATE DATABASE task_tracker CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+```
+
+### 5. Jalankan Migrasi
+
+```bash
+php spark migrate
+```
+
+### 6. Jalankan Seeder (Opsional)
+
+Untuk data demo:
+
+```bash
+php spark db:seed DemoSeeder
+```
+
+### 7. Jalankan Aplikasi
+
+```bash
+php spark serve --port=8080
+```
+
+Buka browser dan akses: **http://localhost:8080**
+
+---
+
+## 🔐 Akun Demo
+
+Jika menggunakan DemoSeeder:
+
+| Email | Password |
+|-------|----------|
+| `demo@example.com` | `password` |
+
+---
+
+## 📁 Struktur Project
+
+```
+TaskTracker/
+├── app/
+│   ├── Controllers/        # Controller aplikasi
+│   ├── Models/             # Model database
+│   ├── Views/              # Template view
+│   │   ├── layouts/        # Layout utama
+│   │   ├── auth/           # Halaman login/register
+│   │   ├── dashboard/      # Dashboard
+│   │   ├── tasks/          # Halaman tugas
+│   │   ├── categories/     # Halaman kategori
+│   │   ├── statuses/       # Halaman status
+│   │   ├── reports/        # Halaman laporan
+│   │   └── activities/     # Halaman aktivitas
+│   ├── Database/
+│   │   ├── Migrations/     # File migrasi
+│   │   └── Seeds/          # File seeder
+│   ├── Filters/            # Auth filter
+│   └── Config/             # Konfigurasi app
+├── public/                 # File publik (index.php)
+├── writable/               # Log, cache, session
+├── .env                    # Environment config
+└── composer.json           # Dependencies
+```
+
+---
+
+## 🛠️ Teknologi
+
+- **Backend:** CodeIgniter 4
+- **Frontend:** AdminLTE 3, Bootstrap 4
+- **Database:** MySQL
+- **JavaScript:** jQuery, SortableJS, Chart.js, SweetAlert2, DataTables
+
+---
+
+## 📄 Lisensi
+
+Project ini dilisensikan di bawah [MIT License](LICENSE).
+
+---
+
+<p align="center">
+  Made with ❤️ using CodeIgniter 4
+</p>
