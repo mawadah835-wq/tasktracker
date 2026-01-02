@@ -1,0 +1,1260 @@
+ERROR - 2026-01-02 07:44:02 --> mysqli_sql_exception: Column 'user_id' in where clause is ambiguous in C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`....', 0)
+#1 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`....')
+#2 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`....')
+#3 C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`....', Array, false)
+#4 C:\laragon\www\TaskTracker\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\TaskTracker\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\TaskTracker\app\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\TaskTracker\app\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, Array)
+#8 C:\laragon\www\TaskTracker\system\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+#9 C:\laragon\www\TaskTracker\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#10 C:\laragon\www\TaskTracker\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\TaskTracker\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\laragon\www\TaskTracker\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\laragon\www\TaskTracker\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\laragon\www\TaskTracker\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#15 {main}
+CRITICAL - 2026-01-02 07:44:02 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:02 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:02 --> [Caused by] mysqli_sql_exception: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+ERROR - 2026-01-02 07:44:32 --> mysqli_sql_exception: Column 'user_id' in where clause is ambiguous in C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`....', 0)
+#1 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`....')
+#2 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`....')
+#3 C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`....', Array, false)
+#4 C:\laragon\www\TaskTracker\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\TaskTracker\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\TaskTracker\app\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\TaskTracker\app\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, Array)
+#8 C:\laragon\www\TaskTracker\system\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+#9 C:\laragon\www\TaskTracker\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#10 C:\laragon\www\TaskTracker\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\TaskTracker\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\laragon\www\TaskTracker\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\laragon\www\TaskTracker\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\laragon\www\TaskTracker\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#15 {main}
+CRITICAL - 2026-01-02 07:44:32 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:32 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:32 --> [Caused by] mysqli_sql_exception: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+ERROR - 2026-01-02 07:44:41 --> mysqli_sql_exception: Column 'user_id' in where clause is ambiguous in C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`....', 0)
+#1 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`....')
+#2 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`....')
+#3 C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`....', Array, false)
+#4 C:\laragon\www\TaskTracker\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\TaskTracker\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\TaskTracker\app\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\TaskTracker\app\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, Array)
+#8 C:\laragon\www\TaskTracker\system\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+#9 C:\laragon\www\TaskTracker\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#10 C:\laragon\www\TaskTracker\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\TaskTracker\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\laragon\www\TaskTracker\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\laragon\www\TaskTracker\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\laragon\www\TaskTracker\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#15 {main}
+CRITICAL - 2026-01-02 07:44:41 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:41 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:41 --> [Caused by] mysqli_sql_exception: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+ERROR - 2026-01-02 07:44:47 --> mysqli_sql_exception: Column 'user_id' in where clause is ambiguous in C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`....', 0)
+#1 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`....')
+#2 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`....')
+#3 C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`....', Array, false)
+#4 C:\laragon\www\TaskTracker\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\TaskTracker\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\TaskTracker\app\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\TaskTracker\app\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, Array)
+#8 C:\laragon\www\TaskTracker\system\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+#9 C:\laragon\www\TaskTracker\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#10 C:\laragon\www\TaskTracker\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\TaskTracker\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\laragon\www\TaskTracker\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\laragon\www\TaskTracker\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\laragon\www\TaskTracker\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#15 {main}
+CRITICAL - 2026-01-02 07:44:47 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:47 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:47 --> [Caused by] mysqli_sql_exception: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+ERROR - 2026-01-02 07:44:49 --> mysqli_sql_exception: Column 'user_id' in where clause is ambiguous in C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`....', 0)
+#1 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`....')
+#2 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`....')
+#3 C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`....', Array, false)
+#4 C:\laragon\www\TaskTracker\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\TaskTracker\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\TaskTracker\app\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\TaskTracker\app\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, Array)
+#8 C:\laragon\www\TaskTracker\system\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+#9 C:\laragon\www\TaskTracker\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#10 C:\laragon\www\TaskTracker\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\TaskTracker\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\laragon\www\TaskTracker\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\laragon\www\TaskTracker\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\laragon\www\TaskTracker\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#15 {main}
+CRITICAL - 2026-01-02 07:44:49 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:49 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:49 --> [Caused by] mysqli_sql_exception: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+ERROR - 2026-01-02 07:44:55 --> mysqli_sql_exception: Column 'user_id' in where clause is ambiguous in C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php:327
+Stack trace:
+#0 C:\laragon\www\TaskTracker\system\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`....', 0)
+#1 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`....')
+#2 C:\laragon\www\TaskTracker\system\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`....')
+#3 C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`....', Array, false)
+#4 C:\laragon\www\TaskTracker\system\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+#5 C:\laragon\www\TaskTracker\system\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+#6 C:\laragon\www\TaskTracker\app\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+#7 C:\laragon\www\TaskTracker\app\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, Array)
+#8 C:\laragon\www\TaskTracker\system\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+#9 C:\laragon\www\TaskTracker\system\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+#10 C:\laragon\www\TaskTracker\system\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(NULL, Object(Config\Cache), false)
+#11 C:\laragon\www\TaskTracker\system\Boot.php(363): CodeIgniter\CodeIgniter->run()
+#12 C:\laragon\www\TaskTracker\system\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+#13 C:\laragon\www\TaskTracker\public\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+#14 C:\laragon\www\TaskTracker\system\rewrite.php(44): require_once('C:\\laragon\\www\\...')
+#15 {main}
+CRITICAL - 2026-01-02 07:44:55 --> CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+[Method: GET, Route: dashboard]
+in SYSTEMPATH\Database\BaseConnection.php on line 684.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 2 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 3 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 4 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 5 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 6 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 7 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+ 8 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+ 9 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+10 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+11 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+12 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:55 --> [Caused by] CodeIgniter\Database\Exceptions\DatabaseException: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 332.
+ 1 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 2 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 4 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 5 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 6 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 7 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 8 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+ 9 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+10 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+11 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+12 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+13 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+14 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:44:55 --> [Caused by] mysqli_sql_exception: Column 'user_id' in where clause is ambiguous
+in SYSTEMPATH\Database\MySQLi\Connection.php on line 327.
+ 1 SYSTEMPATH\Database\MySQLi\Connection.php(327): mysqli->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', 0)
+ 2 SYSTEMPATH\Database\BaseConnection.php(729): CodeIgniter\Database\MySQLi\Connection->execute('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 3 SYSTEMPATH\Database\BaseConnection.php(646): CodeIgniter\Database\BaseConnection->simpleQuery('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = 1
+AND `user_id` = 1
+AND `status` = \'todo\'
+AND `user_id` = 1
+AND `status` = \'in_progress\'
+AND `user_id` = 1
+AND `status` = \'done\'
+AND `user_id` = 1
+AND `status` != \'done\'
+AND `due_date` < \'2026-01-02\'
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = 1
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC')
+ 4 SYSTEMPATH\Database\BaseBuilder.php(1649): CodeIgniter\Database\BaseConnection->query('SELECT `tasks`.*, `categories`.`name` as `category_name`, `categories`.`color` as `category_color`
+FROM `tasks`
+LEFT JOIN `categories` ON `categories`.`id` = `tasks`.`category_id`
+WHERE `user_id` = :user_id:
+AND `user_id` = :user_id.1:
+AND `status` = :status:
+AND `user_id` = :user_id.2:
+AND `status` = :status.1:
+AND `user_id` = :user_id.3:
+AND `status` = :status.2:
+AND `user_id` = :user_id.4:
+AND `status` != :status.3:
+AND `due_date` < :due_date:
+AND `due_date` IS NOT NULL
+AND `tasks`.`user_id` = :tasks.user_id:
+ORDER BY `tasks`.`position` ASC, `tasks`.`created_at` DESC', [...], false)
+ 5 SYSTEMPATH\Model.php(286): CodeIgniter\Database\BaseBuilder->get()
+ 6 SYSTEMPATH\BaseModel.php(677): CodeIgniter\Model->doFindAll(0, 0)
+ 7 APPPATH\Models\TaskModel.php(71): CodeIgniter\BaseModel->findAll()
+ 8 APPPATH\Controllers\DashboardController.php(29): App\Models\TaskModel->getByUser(1, [...])
+ 9 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\DashboardController->index()
+10 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\DashboardController))
+11 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+12 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+13 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+14 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+15 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:47:53 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: PUT, Route: tasks/1/status]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 07:47:53', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 07:47:53', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(256): App\Models\ActivityLogModel->logActivity(1, 'status_change', 'Mengubah status tugas "Membuat laporan bulanan" menjadi Selesai', 1, 'in_progress', 'done')
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->updateStatus('1')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:47:54 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: PUT, Route: tasks/1/status]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 07:47:54', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 07:47:54', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(256): App\Models\ActivityLogModel->logActivity(1, 'status_change', 'Mengubah status tugas "Membuat laporan bulanan" menjadi To Do', 1, 'done', 'todo')
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->updateStatus('1')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:47:54 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: PUT, Route: tasks/1/status]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 07:47:54', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 07:47:54', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(256): App\Models\ActivityLogModel->logActivity(1, 'status_change', 'Mengubah status tugas "Membuat laporan bulanan" menjadi Selesai', 1, 'todo', 'done')
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->updateStatus('1')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:47:56 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: PUT, Route: tasks/1/status]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 07:47:56', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 07:47:56', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(256): App\Models\ActivityLogModel->logActivity(1, 'status_change', 'Mengubah status tugas "Membuat laporan bulanan" menjadi To Do', 1, 'done', 'todo')
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->updateStatus('1')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 07:53:12 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: DELETE, Route: tasks/6]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 07:53:12', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 07:53:12', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(320): App\Models\ActivityLogModel->logActivity(1, 'delete', 'Menghapus tugas: Menyelesaikan kursus online', null)
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->delete('6')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 08:08:02 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: DELETE, Route: tasks/7]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 08:08:02', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 08:08:02', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(346): App\Models\ActivityLogModel->logActivity(1, 'delete', 'Menghapus tugas: Meeting dengan klien', null)
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->delete('7')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 08:25:17 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: DELETE, Route: tasks/7]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 08:25:17', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 08:25:17', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(346): App\Models\ActivityLogModel->logActivity(1, 'delete', 'Menghapus tugas: Meeting dengan klien', null)
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->delete('7')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 08:25:58 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: POST, Route: tasks]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 08:25:58', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 08:25:58', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(151): App\Models\ActivityLogModel->logActivity(1, 'create', 'Membuat tugas baru: awd', 10)
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->store()
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
+CRITICAL - 2026-01-02 08:26:23 --> TypeError: CodeIgniter\Database\BaseBuilder::setBind(): Argument #1 ($key) must be of type string, int given, called in C:\laragon\www\TaskTracker\system\Database\BaseBuilder.php on line 1575
+[Method: DELETE, Route: tasks/6]
+in SYSTEMPATH\Database\BaseBuilder.php on line 3528.
+ 1 SYSTEMPATH\Database\BaseBuilder.php(1575): CodeIgniter\Database\BaseBuilder->setBind(0, '2026-01-02 08:26:23', true)
+ 2 SYSTEMPATH\Model.php(365): CodeIgniter\Database\BaseBuilder->set([...], '2026-01-02 08:26:23', true)
+ 3 SYSTEMPATH\BaseModel.php(838): CodeIgniter\Model->doInsert([...])
+ 4 SYSTEMPATH\Model.php(797): CodeIgniter\BaseModel->insert([...], true)
+ 5 APPPATH\Models\ActivityLogModel.php(35): CodeIgniter\Model->insert([...])
+ 6 APPPATH\Controllers\TaskController.php(346): App\Models\ActivityLogModel->logActivity(1, 'delete', 'Menghapus tugas: Menyelesaikan kursus online', null)
+ 7 SYSTEMPATH\CodeIgniter.php(933): App\Controllers\TaskController->delete('6')
+ 8 SYSTEMPATH\CodeIgniter.php(507): CodeIgniter\CodeIgniter->runController(Object(App\Controllers\TaskController))
+ 9 SYSTEMPATH\CodeIgniter.php(354): CodeIgniter\CodeIgniter->handleRequest(null, Object(Config\Cache), false)
+10 SYSTEMPATH\Boot.php(363): CodeIgniter\CodeIgniter->run()
+11 SYSTEMPATH\Boot.php(68): CodeIgniter\Boot::runCodeIgniter(Object(CodeIgniter\CodeIgniter))
+12 FCPATH\index.php(59): CodeIgniter\Boot::bootWeb(Object(Config\Paths))
+13 SYSTEMPATH\rewrite.php(44): require_once('C:\\laragon\\www\\TaskTracker\\public\\index.php')
